@@ -1,0 +1,13 @@
+# 원본 수업 자료 (로컬 보관용 - 배포 제외)
+reference/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.code-workspace
+
+# Claude
+.claude

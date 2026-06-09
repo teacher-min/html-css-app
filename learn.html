@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학습 | HTML · CSS 플랫폼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CodeMirror -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+  <!-- Highlight.js for theory code blocks -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+  <!-- App styles -->
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/learn.css">
+</head>
+<body class="learn-page">
+
+  <!-- Header -->
+  <header class="learn-header" id="learnHeader">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebarToggle" title="목차 토글">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <rect y="3" width="20" height="2" rx="1"/>
+          <rect y="9" width="20" height="2" rx="1"/>
+          <rect y="15" width="20" height="2" rx="1"/>
+        </svg>
+      </button>
+      <a href="index.html" class="header-logo">
+        <span class="logo-html">HTML</span><span class="logo-dot">·</span><span class="logo-css">CSS</span>
+      </a>
+      <div class="header-divider"></div>
+      <span class="header-subject" id="headerSubject"></span>
+    </div>
+    <div class="header-center">
+      <span class="lesson-progress" id="lessonProgress"></span>
+    </div>
+    <div class="header-right">
+      <button class="nav-btn" id="prevBtn" title="이전 강의">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        이전
+      </button>
+      <button class="nav-btn nav-btn-primary" id="nextBtn" title="다음 강의">
+        다음
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <div class="learn-layout" id="learnLayout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-subject-badge" id="sidebarBadge"></div>
+        <span class="sidebar-title" id="sidebarTitle"></span>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav">
+        <!-- Lesson items injected by JS -->
+      </nav>
+    </aside>
+
+    <!-- Content area -->
+    <div class="content-area" id="contentArea">
+
+      <!-- Theory panel -->
+      <div class="theory-panel" id="theoryPanel">
+        <div class="panel-header">
+          <div class="panel-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+            이론 학습
+          </div>
+          <div class="panel-title" id="theoryTitle"></div>
+        </div>
+        <div class="theory-body" id="theoryBody">
+          <div class="theory-placeholder">
+            <div class="placeholder-icon">📚</div>
+            <p>좌측 목차에서 학습할 강의를 선택해주세요.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resize handle -->
+      <div class="resize-handle" id="resizeHandle"></div>
+
+      <!-- Editor + Preview panel -->
+      <div class="editor-preview-panel" id="editorPreviewPanel">
+
+        <!-- Editor -->
+        <div class="editor-panel" id="editorPanel">
+          <div class="panel-header">
+            <div class="panel-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+              </svg>
+              코드 에디터
+            </div>
+            <div class="editor-actions">
+              <button class="action-btn" id="resetBtn" title="초기 코드로 되돌리기">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/>
+                </svg>
+                초기화
+              </button>
+              <button class="action-btn" id="copyBtn" title="코드 복사">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                </svg>
+                복사
+              </button>
+              <button class="action-btn action-btn-run" id="runBtn" title="실행 (Ctrl+Enter)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                실행
+              </button>
+            </div>
+          </div>
+          <div class="editor-wrap" id="editorWrap">
+            <textarea id="codeEditor"></textarea>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="preview-panel" id="previewPanel">
+          <div class="panel-header">
+            <div class="panel-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+              </svg>
+              결과 화면
+            </div>
+            <button class="action-btn" id="fullscreenPreview" title="전체화면">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/>
+              </svg>
+            </button>
+          </div>
+          <iframe id="previewFrame" title="코드 실행 결과"></iframe>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closetag.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="assets/js/lesson-config.js"></script>
+  <script src="assets/js/learn.js"></script>
+
+</body>
+</html>
